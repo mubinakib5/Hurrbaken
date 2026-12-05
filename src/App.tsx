@@ -13,6 +13,8 @@ import { submitEnquiry, submissionMessage, referenceFor } from "./lib/enquiries"
 import { useScrollReveal } from "./useScrollReveal";
 import { FeatureArt, featureKinds } from "./components/BrandIllustrations";
 import { OwnerTrust } from "./components/OwnerTrust";
+import { OwnerSituations } from "./components/OwnerSituations";
+import { PropertyCarousel } from "./components/PropertyCarousel";
 import { images, propertyCardImages, categoryImages, processImages } from "./images";
 
 type Lang = "nl" | "en";
@@ -163,7 +165,7 @@ const content: Record<Lang, C> = {
       [
         "Verkoop met huurders in het pand",
         "Doe rechtstreeks zaken met de koper",
-        "Ontvang een vastgoedspecifiek voorstel",
+        "Ontvang een voorstel op maat",
         "Bepaal zelf of u verdergaat",
       ],
     ],
@@ -332,7 +334,7 @@ const content: Record<Lang, C> = {
       [
         "Sell with tenants in place",
         "Deal directly with the buyer",
-        "Receive a property-specific offer",
+        "Receive an offer for your property",
         "Choose whether to proceed",
       ],
     ],
@@ -791,9 +793,13 @@ function Home({ c, go, lang }: { c: C; go: (x: Page) => void; lang: Lang }) {
               key={x}
               onClick={() => go(i === 0 ? "properties" : i === 3 ? "offer" : "how")}
             >
-              <small>0{i + 1}</small>
+              <span className="benefitNumber" aria-hidden="true">
+                0{i + 1}
+              </span>
               <h3>{x}</h3>
-              <Arrow />
+              <span className="benefitArrow" aria-hidden="true">
+                <Arrow />
+              </span>
             </button>
           ))}
         </div>
@@ -806,7 +812,7 @@ function Home({ c, go, lang }: { c: C; go: (x: Page) => void; lang: Lang }) {
           </div>
           <p>{c.properties[2]}</p>
         </div>
-        <div className="propGrid">
+        <PropertyCarousel lang={lang} labels={c.properties[3].map(([label]) => label)}>
           {c.properties[3].map((x, i) => (
             <button className={"prop p" + i} key={x[0]} onClick={() => go("properties")}>
               <Img {...propertyCardImages[i]} alt={x[0]} />
@@ -818,7 +824,7 @@ function Home({ c, go, lang }: { c: C; go: (x: Page) => void; lang: Lang }) {
               </div>
             </button>
           ))}
-        </div>
+        </PropertyCarousel>
       </section>
       <section className="section process">
         <Eye>{c.process[0]}</Eye>
@@ -867,18 +873,13 @@ function Home({ c, go, lang }: { c: C; go: (x: Page) => void; lang: Lang }) {
           <Btn onClick={() => go("properties")}>{c.tenants[3]}</Btn>
         </div>
       </section>
-      <section className="section situations">
-        <Eye>{c.situations[0]}</Eye>
-        <h2>{c.situations[1]}</h2>
-        <div>
-          {c.situations[2].map((x, i) => (
-            <article key={x}>
-              <small>0{i + 1}</small>
-              <h3>{x}</h3>
-            </article>
-          ))}
-        </div>
-      </section>
+      <OwnerSituations
+        lang={lang}
+        eyebrow={c.situations[0]}
+        title={c.situations[1]}
+        items={c.situations[2]}
+        onStart={() => go("offer")}
+      />
       <section className="section aboutPreview">
         <div>
           <Eye>{c.about[0]}</Eye>

@@ -11,3 +11,5 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
 
 import "./refinements.css";
 import "./crm.css";
+
+import "./home-sections.css";

@@ -1,0 +1,401 @@
+/* Give numbers and titles their own tracks at every breakpoint. */
+.benefits > .benefitCard {
+  grid-template-columns: 32px minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  column-gap: 12px;
+  row-gap: 20px;
+}
+.benefitNumber {
+  align-self: start;
+  grid-column: 1;
+  grid-row: 1;
+  white-space: nowrap;
+  font: 600 12px/1.5 var(--body);
+  color: var(--muted);
+  padding-top: 4px;
+}
+.benefits h3 {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  overflow-wrap: break-word;
+  hyphens: manual;
+  line-height: 1.35;
+}
+.benefitArrow {
+  grid-column: 2;
+  grid-row: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--pine);
+}
+.carouselControls {
+  display: none;
+}
+.propGrid:focus-visible {
+  outline: 3px solid #82dc88;
+  outline-offset: 5px;
+}
+
+/* A useful starting point, with actual disclosure controls for each situation. */
+.ownerSituations {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: 8%;
+}
+.situationIntro h2 {
+  color: var(--green);
+  font-size: clamp(36px, 3.5vw, 48px);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.situationIntro > p {
+  max-width: 440px;
+  margin-top: 24px;
+  font-size: 17px;
+}
+.situationIntro .btn {
+  margin-top: 28px;
+}
+.situationNote {
+  display: block;
+  max-width: 340px;
+  margin-top: 16px;
+  color: var(--sub);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.situationList {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.situationItem {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #fff;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+.situationItem[open] {
+  border-color: #c4ddc8;
+  background: var(--pale);
+}
+.situationItem summary {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) 32px;
+  align-items: center;
+  gap: 16px;
+  min-height: 90px;
+  padding: 22px 24px;
+  cursor: pointer;
+  list-style: none;
+}
+.situationItem summary::-webkit-details-marker {
+  display: none;
+}
+.situationItem summary::marker {
+  content: "";
+}
+.situationItem summary:focus-visible {
+  outline: 3px solid #82dc88;
+  outline-offset: -4px;
+  border-radius: 16px;
+}
+.situationNumber {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--stone);
+  color: var(--pine);
+  font: 600 11px/1 var(--body);
+  font-variant-numeric: tabular-nums;
+}
+.situationItem[open] .situationNumber {
+  background: var(--green);
+  color: var(--soft);
+}
+.situationItem h3 {
+  font-size: 23px;
+  line-height: 1.35;
+  color: var(--green);
+  overflow-wrap: break-word;
+  hyphens: manual;
+}
+.situationToggle {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: var(--pine);
+  transition: transform 0.2s;
+}
+.situationItem[open] .situationToggle {
+  transform: rotate(45deg);
+}
+.situationItem > p {
+  padding: 0 72px 25px 76px;
+  font-size: 15px;
+  line-height: 1.7;
+}
+@media (hover: hover) {
+  .situationItem:not([open]):hover {
+    border-color: #bdd7c3;
+    background: #f1f8f1;
+  }
+}
+
+@media (max-width: 1023px) {
+  .ownerSituations {
+    gap: 40px;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+  .situationItem summary {
+    padding: 20px 18px;
+    gap: 12px;
+  }
+  .situationItem h3 {
+    font-size: 21px;
+  }
+  .situationItem > p {
+    padding-inline: 66px 24px;
+  }
+}
+
+@media (max-width: 767px) {
+  .benefits {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin-top: 32px;
+    border: 0;
+  }
+  .benefits > .benefitCard,
+  .benefits > .benefitCard + .benefitCard {
+    min-height: 100px;
+    grid-template-columns: 32px minmax(0, 1fr) 34px;
+    grid-template-rows: auto;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 16px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: #fff;
+  }
+  .benefitNumber {
+    align-self: center;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border-radius: 50%;
+    background: var(--pale);
+    color: var(--pine);
+  }
+  .benefits h3 {
+    max-width: none;
+    font-size: 20px;
+  }
+  .benefitArrow {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .propertyCarousel .propGrid {
+    gap: 14px;
+    margin-top: 14px;
+    padding: 3px 2px 10px;
+    scroll-padding-inline: 2px;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .propertyCarousel .propGrid::-webkit-scrollbar {
+    display: none;
+  }
+  .propertyCarousel .prop {
+    flex: 0 0 calc(100% - 30px);
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+  .propertyCarousel .prop:focus-visible {
+    outline-offset: -5px;
+  }
+  .propertyCarousel .prop h3 {
+    font-size: 23px;
+    line-height: 1.3;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+  .propertyCarousel > .carouselControls:first-child {
+    margin-top: 28px;
+  }
+  .carouselControls {
+    display: grid;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .carouselToolbar,
+  .carouselProgress {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .carouselHint {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--pine);
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .carouselHint svg {
+    width: 22px;
+    flex-shrink: 0;
+  }
+  .carouselArrows {
+    display: flex;
+    gap: 8px;
+  }
+  .carouselArrows button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid #b8cec0;
+    border-radius: 50%;
+    background: var(--soft);
+    color: var(--green);
+    transition: background-color 0.2s;
+  }
+  .carouselArrows button:not(:disabled):hover {
+    background: var(--pale);
+  }
+  .carouselArrows button:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+  .carouselDots {
+    display: flex;
+    gap: 0;
+  }
+  .carouselDots button {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+  }
+  .carouselDots button > span {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: #b9c9bd;
+    transition:
+      width 0.2s,
+      background-color 0.2s;
+  }
+  .carouselDots button[aria-current="true"] > span {
+    width: 24px;
+    background: var(--green);
+  }
+  .carouselCount {
+    color: var(--pine);
+    white-space: nowrap;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  .ownerSituations {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .situationIntro h2 {
+    max-width: 520px;
+    font-size: 32px;
+  }
+  .situationIntro > p {
+    margin-top: 18px;
+    font-size: 16px;
+  }
+  .situationIntro .btn {
+    margin-top: 22px;
+  }
+  .situationItem summary {
+    grid-template-columns: 30px minmax(0, 1fr) 24px;
+    min-height: 84px;
+    gap: 12px;
+    padding: 18px 16px;
+  }
+  .situationNumber {
+    width: 30px;
+    height: 30px;
+  }
+  .situationToggle {
+    width: 24px;
+    height: 24px;
+  }
+  .situationItem h3 {
+    font-size: 20px;
+  }
+  .situationItem > p {
+    padding: 0 20px 22px 58px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 350px) {
+  .benefits > .benefitCard,
+  .benefits > .benefitCard + .benefitCard {
+    column-gap: 10px;
+    padding-inline: 12px;
+  }
+  .benefits h3 {
+    font-size: 18px;
+  }
+  .carouselHint {
+    gap: 6px;
+    font-size: 11px;
+  }
+  .carouselArrows {
+    gap: 6px;
+  }
+  .propertyCarousel .prop h3 {
+    font-size: 21px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .situationToggle,
+  .situationItem,
+  .carouselDots button > span {
+    transition: none;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .benefits {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .benefits > .benefitCard {
+    min-height: 170px;
+  }
+  .benefits > .benefitCard:nth-child(even) {
+    border-right: 0;
+  }
+  .benefits > .benefitCard:nth-child(odd) {
+    padding-left: 0;
+  }
+  .benefits > .benefitCard:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--line);
+  }
+}
