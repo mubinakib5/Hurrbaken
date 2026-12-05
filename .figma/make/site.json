@@ -1,0 +1,15 @@
+{
+  "description": "A bilingual website for German property owners to explore selling rented homes directly to Huurbaken and submit property details for a potential offer.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  },
+  "title": "Huurbaken | Verkoop uw verhuurde woning",
+  "language": "nl",
+  "icons": {
+    "icon": "/favicon.svg"
+  }
+}

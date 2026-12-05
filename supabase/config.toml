@@ -1,0 +1,2 @@
+[functions.huurbaken-enquiry]
+verify_jwt = true
