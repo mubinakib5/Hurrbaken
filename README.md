@@ -2,9 +2,22 @@
 
 A bilingual property acquisition website for owners considering the sale of rented residential property in Germany. Built with React, TypeScript, Vite and Supabase, it combines a clear public website with property enquiries, contact messages and an enquiry-management CRM.
 
+**[Visit the live website](https://huurbaken-pink.vercel.app)** · **[Open the public CRM](https://huurbaken-pink.vercel.app/crm)** · [Request an offer](https://huurbaken-pink.vercel.app/bod-aanvragen)
+
 ![Huurbaken homepage with Lora headings, Manrope body text and evergreen branding](docs/images/homepage.webp)
 
 [Getting started](#getting-started) · [CRM access and testing](#crm-access-and-testing) · [Pages](#pages) · [Backend setup](docs/BACKEND.md) · [Brand guidelines](docs/brand/Huurbaken-Brand-Guidelines.pdf)
+
+## Live review
+
+| Destination      | Public URL                                                                                         |
+| ---------------- | -------------------------------------------------------------------------------------------------- |
+| Website          | [https://huurbaken-pink.vercel.app](https://huurbaken-pink.vercel.app)                             |
+| Enquiry CRM      | [https://huurbaken-pink.vercel.app/crm](https://huurbaken-pink.vercel.app/crm)                     |
+| Request an offer | [https://huurbaken-pink.vercel.app/bod-aanvragen](https://huurbaken-pink.vercel.app/bod-aanvragen) |
+| Contact          | [https://huurbaken-pink.vercel.app/contact](https://huurbaken-pink.vercel.app/contact)             |
+
+The hosted website and public CRM are available without signing in. The CRM includes editable sample records and anonymous activity for real form submissions. Follow the [testing walkthrough](#review-the-workflow) to evaluate the full enquiry process. Local installation is optional for reviewing the hosted application.
 
 ## Features
 
@@ -78,9 +91,11 @@ The public pages can render without backend configuration. Forms cannot save and
 
 ### Open the CRM
 
-With the application running and `VITE_CRM_PUBLIC_DEMO=true`, open:
+For immediate testing, open the hosted CRM:
 
-**[http://localhost:8443/crm](http://localhost:8443/crm)**
+**[https://huurbaken-pink.vercel.app/crm](https://huurbaken-pink.vercel.app/crm)**
+
+For local development, set `VITE_CRM_PUBLIC_DEMO=true` and open **[http://localhost:8443/crm](http://localhost:8443/crm)** after starting the application.
 
 You can also select **CRM** in the website footer. For a hosted instance, append `/crm` to that website's URL. **No test account or password is required in public review mode.**
 
@@ -167,11 +182,18 @@ supabase/
 docs/
   BACKEND.md                 Supabase provisioning and private staff access
   brand/                     Updated brand guidelines PDF
-  images/                    README preview image
+  images/                    README homepage preview
+vercel.json                  Vercel build settings and SPA routing
 .figma/                      Original Figma Make integration
 ```
 
 ## Deployment
+
+Production runs on **[Vercel](https://huurbaken-pink.vercel.app)**, connected to `mubinakib5/Hurrbaken`. The production branch is `main`; pushes to it build and deploy the latest commit. The project uses Node.js 22, `npm ci`, `npm run typecheck && npm run build` and the `dist/` output directory.
+
+[`vercel.json`](vercel.json) includes the SPA rewrite needed for direct visits and refreshes on `/crm`, `/bod-aanvragen` and other application routes. The production frontend's public Supabase configuration is stored in Vercel environment variables; local environment files remain outside Git.
+
+To reproduce the deployment on another static host:
 
 1. Install dependencies with `npm ci`.
 2. Set the four frontend environment variables in the hosting environment **before building**.
@@ -180,13 +202,34 @@ docs/
 5. Configure an SPA fallback so application routes such as `/crm` and `/bod-aanvragen` serve `index.html` instead of returning `404`.
 6. Confirm the Supabase migration and `huurbaken-enquiry` function are deployed, then repeat the submission/CRM walkthrough on the hosted URL.
 
-For a local production check, run `npm run preview -- --port 4173` and open `http://localhost:4173/crm`. Building the frontend does not deploy Supabase or create a hosted website URL.
+For a local production check, run `npm run preview -- --port 4173` and open `http://localhost:4173/crm`. Building locally does not deploy Supabase or update the hosted website. Vercel builds the connected repository separately.
 
 If cloud-sync software locks or renames the local `dist/` folder, build outside the synced folder:
 
 ```sh
 npm run build -- --outDir /private/tmp/huurbaken-build
 ```
+
+## Brand guidelines
+
+The complete [five-page brand guide](docs/brand/Huurbaken-Brand-Guidelines.pdf) includes the wordmark, favicon, palette, typography, cover and closing page. The previews below are rendered directly from the approved PDF.
+
+| Logo and favicon                                                                                              | Color palette                                                                                                        |
+| ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| [![Huurbaken wordmark, favicon and clear-space guidance](docs/brand/identity.webp)](docs/brand/identity.webp) | [![Evergreen, mint and soft-white palette with supporting colors](docs/brand/palette.webp)](docs/brand/palette.webp) |
+
+### Typography: Lora + Manrope
+
+[![Lora heading and Manrope body/interface specimens, weights, size scale and line-height guidance](docs/brand/typography.webp)](docs/brand/typography.webp)
+
+<details>
+<summary>View the cover and closing page</summary>
+
+![Evergreen Huurbaken brand-guide cover](docs/brand/cover.webp)
+
+![Mint Huurbaken closing page](docs/brand/closing.webp)
+
+</details>
 
 ## Brand assets and acknowledgements
 

@@ -2,6 +2,8 @@
 
 The public website is a static React application. Supabase provides form intake, persistent enquiries, public review records and optional staff authentication.
 
+For a quick review, [open the hosted public CRM](https://huurbaken-pink.vercel.app/crm). No local setup or password is needed. The configuration steps below are for local development or a separate backend.
+
 ## Connect an existing environment
 
 For the supplied review environment, request the three **public** configuration values from the project maintainer and add them to `.env.local` using `.env.example` as a template. Leave `VITE_CRM_PUBLIC_DEMO=true` for password-free review access.
